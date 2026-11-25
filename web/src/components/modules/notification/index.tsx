@@ -37,7 +37,7 @@ import {
     type NotificationPreference,
 } from '@/api/endpoints/notification';
 
-const TYPES = ['', 'alert', 'report', 'channel_expire', 'system', 'site', 'backup', 'usage'];
+const TYPES = ['', 'alert', 'report', 'channel_expire', 'system', 'site', 'backup', 'usage', 'key_health', 'spend_limit'];
 const SEVERITIES = ['', 'info', 'success', 'warning', 'error', 'critical'];
 type NotificationGroup = 'messages' | 'alerts' | 'delivery' | 'reports';
 type NotificationSubTab = 'inbox' | 'archived' | AlertSection | 'policies' | 'preferences' | 'reportSchedules' | 'reportHistory';

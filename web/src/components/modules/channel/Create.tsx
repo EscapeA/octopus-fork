@@ -48,6 +48,7 @@ export function CreateDialogContent() {
         disposable: false,
         expire_at: '',
         notif_channel_id: null,
+        spend_limit: 0,
         key_selection_strategy: '',
         enabled: true,
         proxy_mode: 'direct',
@@ -117,6 +118,7 @@ export function CreateDialogContent() {
                 // 转 ISO 字符串（带 Z 时区）发给后端，避免 Go 按解析无时区字符串为 UTC 导致时区偏移。
                 expire_at: formData.disposable && formData.expire_at ? new Date(formData.expire_at).toISOString() : undefined,
                 notif_channel_id: formData.disposable && formData.notif_channel_id != null ? formData.notif_channel_id : undefined,
+                spend_limit: formData.spend_limit > 0 ? formData.spend_limit : undefined,
                 custom_header: normalizedHeaders,
                 channel_proxy: channelProxy,
                 param_override: paramOverride,

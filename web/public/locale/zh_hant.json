@@ -3599,7 +3599,12 @@
       "keySelectionStrategyAvailability": "可用度",
       "keySelectionStrategySpeed": "速度",
       "keySelectionStrategyPriority": "優先級",
-      "keyHealthFailed": "巡檢失敗"
+      "keyHealthFailed": "巡檢失敗",
+      "spendLimit": "消費額度",
+      "spendLimitHint": "累計消費達到該金額後自動停用該供應源（0 或留空表示不限）。按供應源累計總消費計算，與卡片「總成本」同一口徑。",
+      "spendLimitPlaceholder": "例如 100，0 = 不限",
+      "spendLimitAutoDisabled": "已達消費額度自動停用",
+      "autoDisabledBySpendLimit": "該供應源因累計消費達到額度已被自動停用；重新啟用或調整額度可恢復。"
     }
   },
   "errors": {
@@ -3859,7 +3864,8 @@
       "site": "站點",
       "backup": "備份",
       "usage": "用量",
-      "key_health": "Key 巡檢"
+      "key_health": "Key 巡檢",
+      "spend_limit": "消費額度"
     },
     "severity": {
       "info": "資訊",
@@ -4007,6 +4013,10 @@
         "title": "渠道「{name}」Key 已自動恢復",
         "content": "渠道「{name}」(ID: {id}) 的 Key {key} 試活成功，已自動重新啟用。"
       }
+    },
+    "channel_spend_limit": {
+      "title": "消費額度已達上限",
+      "content": "供應源 \"{name}\" (ID: {id}) 累計消費 {spent} 元，已達到額度上限 {limit} 元，已被自動停用。"
     }
   },
   "pool": {

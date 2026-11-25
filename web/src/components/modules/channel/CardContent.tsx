@@ -152,6 +152,7 @@ export function CardContent({ channel, stats }: { channel: Channel; stats: Stats
         disposable: channel.disposable ?? false,
         expire_at: channel.expire_at ? channel.expire_at.slice(0, 16) : '',
         notif_channel_id: channel.notif_channel_id ?? null,
+        spend_limit: channel.spend_limit ?? 0,
         key_selection_strategy: channel.key_selection_strategy,
         match_regex: channel.match_regex ?? '',
         pool_id: channel.pool_id ?? 0,
@@ -221,6 +222,9 @@ export function CardContent({ channel, stats }: { channel: Channel; stats: Stats
         }
         if (formData.notif_channel_id !== (channel.notif_channel_id ?? null)) {
             req.notif_channel_id = formData.notif_channel_id;
+        }
+        if ((formData.spend_limit ?? 0) !== (channel.spend_limit ?? 0)) {
+            req.spend_limit = formData.spend_limit > 0 ? formData.spend_limit : 0;
         }
         if (formData.key_selection_strategy !== channel.key_selection_strategy) req.key_selection_strategy = formData.key_selection_strategy;
         if (formData.auto_group !== channel.auto_group) req.auto_group = formData.auto_group;

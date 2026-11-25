@@ -347,6 +347,16 @@ func update(req *model.ChannelUpdateRequest, ctx context.Context) (*model.Channe
 		selectFields = append(selectFields, "enabled")
 		updates.Enabled = *req.Enabled
 	}
+	if req.SpendLimit != nil {
+		limit := *req.SpendLimit
+		if limit < 0 {
+			limit = 0
+		}
+		selectFields = append(selectFields, "spend_limit", "spend_limit_auto_disabled_at")
+		updates.SpendLimit = limit
+		// 修改额度时清空自动禁用标记：新额度重新计起，避免「改额度后仍视为已禁用」。
+		updates.SpendLimitAutoDisabledAt = nil
+	}
 	if req.Enabled != nil || req.NodeID != nil && *req.NodeID == 0 {
 		selectFields = append(selectFields, "node_feature_paused")
 		updates.NodeFeaturePaused = false
@@ -591,8 +601,9 @@ func setEnabled(id int, enabled bool, ctx context.Context) error {
 	if enabled && oldCh.NodeID != 0 && !nodeop.FeatureEnabled() {
 		return nodeop.ErrFeatureDisabled
 	}
+	updates := map[string]any{"enabled": enabled, "node_feature_paused": false}
 	if err := db.GetDB().WithContext(ctx).Model(&model.Channel{}).Where("id = ?", id).
-		Updates(map[string]any{"enabled": enabled, "node_feature_paused": false}).Error; err != nil {
+		Updates(updates).Error; err != nil {
 		return err
 	}
 	oldCh.Enabled = enabled

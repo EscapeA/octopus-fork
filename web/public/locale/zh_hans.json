@@ -3599,7 +3599,12 @@
       "keySelectionStrategyAvailability": "可用度",
       "keySelectionStrategySpeed": "速度",
       "keySelectionStrategyPriority": "优先级",
-      "keyHealthFailed": "巡检失败"
+      "keyHealthFailed": "巡检失败",
+      "spendLimit": "消费额度",
+      "spendLimitHint": "累计消费达到该金额后自动禁用该渠道（0 或留空表示不限）。按渠道累计总消费计算，与卡片「总成本」同一口径。",
+      "spendLimitPlaceholder": "例如 100，0 = 不限",
+      "spendLimitAutoDisabled": "已达消费额度自动禁用",
+      "autoDisabledBySpendLimit": "该渠道因累计消费达到额度已被自动禁用；重新启用或调整额度可恢复。"
     }
   },
   "errors": {
@@ -3859,7 +3864,8 @@
       "site": "站点",
       "backup": "备份",
       "usage": "用量",
-      "key_health": "Key 巡检"
+      "key_health": "Key 巡检",
+      "spend_limit": "消费额度"
     },
     "severity": {
       "info": "信息",
@@ -4007,6 +4013,10 @@
         "title": "渠道「{name}」Key 已自动恢复",
         "content": "渠道「{name}」(ID: {id}) 的 Key {key} 试活成功，已自动重新启用。"
       }
+    },
+    "channel_spend_limit": {
+      "title": "消费额度已达上限",
+      "content": "渠道 \"{name}\" (ID: {id}) 累计消费 {spent} 元，已达到额度上限 {limit} 元，已被自动禁用。"
     }
   },
   "pool": {

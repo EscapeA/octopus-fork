@@ -98,6 +98,8 @@ export interface ChannelFormData {
     disposable: boolean;
     expire_at: string;
     notif_channel_id: number | null;
+    // spend_limit 渠道消费额度（元），0 = 不限制；累计消费达额自动禁用。
+    spend_limit: number;
     key_selection_strategy: string;
     match_regex: string;
     pool_id: number;
@@ -2035,6 +2037,27 @@ export function ChannelForm({
                             )}
                         </div>
                     )}
+                    <div className="col-span-full min-w-0 space-y-2 border-t border-border/10 pt-4">
+                        <div className="flex items-center gap-1">
+                            <label htmlFor={`${idPrefix}-spend-limit`} className={labelClassName}>{t('spendLimit')}</label>
+                            <Hint text={t('spendLimitHint')} />
+                        </div>
+                        <Input
+                            id={`${idPrefix}-spend-limit`}
+                            type="number"
+                            inputMode="decimal"
+                            min={0}
+                            step="0.01"
+                            placeholder={t('spendLimitPlaceholder')}
+                            className="h-11 w-full min-w-0 rounded-lg sm:max-w-xs"
+                            value={formData.spend_limit > 0 ? String(formData.spend_limit) : ''}
+                            onChange={(e) => {
+                                const raw = e.target.value.trim();
+                                const parsed = raw === '' ? 0 : Number(raw);
+                                onFormDataChange({ ...formData, spend_limit: Number.isFinite(parsed) && parsed > 0 ? parsed : 0 });
+                            }}
+                        />
+                    </div>
                 </div>
             </section>
             </div>

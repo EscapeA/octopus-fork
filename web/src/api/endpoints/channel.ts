@@ -134,6 +134,10 @@ export type Channel = {
     disposable: boolean;
     expire_at?: string | null;
     notif_channel_id?: number | null;
+    /** 渠道消费额度（元），0 = 不限制。累计消费达额后自动禁用。 */
+    spend_limit?: number;
+    /** 达额自动禁用的时间；null/undefined 表示未因达额被禁用。 */
+    spend_limit_auto_disabled_at?: string | null;
     key_selection_strategy: string;
     custom_header: CustomHeader[];
     param_override?: string | null;
@@ -177,6 +181,7 @@ export type CreateChannelRequest = {
     disposable?: boolean;
     expire_at?: string | null;
     notif_channel_id?: number | null;
+    spend_limit?: number;
     key_selection_strategy?: string;
     auto_group?: AutoGroupType;
     custom_header?: CustomHeader[];
@@ -210,6 +215,7 @@ export type UpdateChannelRequest = {
     disposable?: boolean;
     expire_at?: string | null;
     notif_channel_id?: number | null;
+    spend_limit?: number;
     auto_group?: AutoGroupType;
     custom_header?: CustomHeader[];
     channel_proxy?: string | null;

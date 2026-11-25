@@ -263,6 +263,9 @@ func Init() {
 	// Disposable channel expiry: scan every 1 minute for expired one-time channels.
 	Register(TaskChannelExpire, 1*time.Minute, false, ExpireDisposableChannels)
 
+	// 渠道消费额度：每分钟扫描配置了额度的渠道，累计消费达额即自动禁用并通知。
+	Register(TaskChannelSpendLimit, 1*time.Minute, false, EnforceChannelSpendLimits)
+
 	// 定时 Key 可用性巡检（issue #142）：按设置间隔验证渠道 Key 连通性，
 	// 失败通知并标灰渠道。间隔由 SettingKeyKeyHealthCheckInterval 控制（分钟）。
 	Register(TaskKeyHealthCheck, settingInterval(model.SettingKeyKeyHealthCheckInterval, time.Minute, 30*time.Minute), false, CheckKeyHealth)

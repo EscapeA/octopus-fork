@@ -211,6 +211,16 @@ export function Card({
                                         {tForm('keyHealthFailed')}
                                     </Badge>
                                 ) : null}
+                                {channel.spend_limit_auto_disabled_at ? (
+                                    <Tooltip side="top" sideOffset={8}>
+                                        <TooltipTrigger asChild>
+                                            <Badge variant="secondary" className="rounded-md border border-amber-500/30 bg-amber-500/10 px-1.5 py-0.5 text-[0.6rem] sm:text-[0.65rem] font-medium text-amber-600">
+                                                {tForm('spendLimitAutoDisabled')}
+                                            </Badge>
+                                        </TooltipTrigger>
+                                        <TooltipContent>{tForm('autoDisabledBySpendLimit')}</TooltipContent>
+                                    </Tooltip>
+                                ) : null}
                             </div>
                             <div className="flex items-center gap-2">
                                 <span

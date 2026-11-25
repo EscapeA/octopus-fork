@@ -470,6 +470,7 @@ type channelRequestPayload struct {
 	ChannelProxy         *string                     `json:"channel_proxy"`
 	RequestRewrite       *model.RequestRewriteConfig `json:"request_rewrite"`
 	MatchRegex           *string                     `json:"match_regex"`
+	SpendLimit           float64                     `json:"spend_limit"`
 	Stats                *model.StatsChannel         `json:"stats"`
 }
 
@@ -548,7 +549,16 @@ func (p channelRequestPayload) toChannel() model.Channel {
 		ChannelProxy:         channelProxy,
 		RequestRewrite:       p.RequestRewrite,
 		MatchRegex:           p.MatchRegex,
+		SpendLimit:           normalizeSpendLimit(p.SpendLimit),
 	}
+}
+
+// normalizeSpendLimit 把渠道消费额度归一到合法区间：负数按 0（不限制）处理。
+func normalizeSpendLimit(v float64) float64 {
+	if v < 0 {
+		return 0
+	}
+	return v
 }
 
 // toChannelWithKeyIDs 与 toChannel() 相同，但额外保留每个 key 的 ID。

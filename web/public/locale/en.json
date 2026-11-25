@@ -3643,7 +3643,12 @@
       "keySelectionStrategyAvailability": "Availability",
       "keySelectionStrategySpeed": "Speed",
       "keySelectionStrategyPriority": "Priority",
-      "keyHealthFailed": "Check failed"
+      "keyHealthFailed": "Check failed",
+      "spendLimit": "Spend Limit",
+      "spendLimitHint": "Automatically disable this channel once cumulative spend reaches this amount (0 or empty = unlimited). Uses the channel's total cost, same as the card's \"Total Cost\".",
+      "spendLimitPlaceholder": "e.g. 100, 0 = unlimited",
+      "spendLimitAutoDisabled": "Auto-disabled: spend limit reached",
+      "autoDisabledBySpendLimit": "This channel was automatically disabled because its cumulative spend reached the limit. Re-enable or adjust the limit to restore."
     }
   },
   "errors": {
@@ -3859,7 +3864,8 @@
       "site": "Site",
       "backup": "Backup",
       "usage": "Usage",
-      "key_health": "Key Health"
+      "key_health": "Key Health",
+      "spend_limit": "Spend Limit"
     },
     "severity": {
       "info": "Info",
@@ -4007,6 +4013,10 @@
         "title": "Channel \"{name}\" key auto enabled",
         "content": "Channel \"{name}\" (ID: {id}) key {key} auto enabled: probe succeeded."
       }
+    },
+    "channel_spend_limit": {
+      "title": "Channel spend limit reached",
+      "content": "Channel \"{name}\" (ID: {id}) has spent {spent}, reaching its limit of {limit}, and has been automatically disabled."
     }
   },
   "pool": {

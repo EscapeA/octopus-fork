@@ -119,6 +119,13 @@ type Channel struct {
 	KeyHealthAllFailed *bool `json:"key_health_all_failed,omitempty" gorm:"column:key_health_all_failed"`
 	// KeyHealthAt 最近一次定时 Key 巡检完成时间（unix 秒），0 = 从未巡检。
 	KeyHealthAt int64 `json:"key_health_at,omitempty" gorm:"column:key_health_at;default:0"`
+	// SpendLimit 渠道消费额度（元）。0 = 不限制；>0 时累计消费（stats_channels
+	// 的 input_cost+output_cost）达到该值后，定时任务会自动禁用该渠道并发通知。
+	SpendLimit float64 `json:"spend_limit" gorm:"type:real;not null;default:0"`
+	// SpendLimitAutoDisabledAt 「达额自动禁用」的时间戳。nil = 未曾因达额被禁用。
+	// 用途：① 通知去重（仅首次达额通知）；② 前端展示禁用原因。
+	// 用户修改额度或手动启用时会清空，使新额度可重新触发。
+	SpendLimitAutoDisabledAt *time.Time `json:"spend_limit_auto_disabled_at,omitempty" gorm:"column:spend_limit_auto_disabled_at"`
 	// PoolID 关联号池。0 = 使用 inline keys，>0 = 从号池调度器选账号。
 	PoolID int `json:"pool_id" gorm:"default:0;index"`
 	NodeID int `json:"node_id" gorm:"not null;default:0;index"`
@@ -208,6 +215,8 @@ type ChannelUpdateRequest struct {
 	ParamOverride        *string               `json:"param_override,omitempty"`
 	RequestRewrite       *RequestRewriteConfig `json:"request_rewrite,omitempty"`
 	MatchRegex           *string               `json:"match_regex,omitempty"`
+	// SpendLimit 渠道消费额度（元），0 = 不限。指针语义：nil = 不修改。
+	SpendLimit           *float64              `json:"spend_limit,omitempty"`
 	PoolID               *int                  `json:"pool_id,omitempty"`
 	NodeID               *int                  `json:"node_id,omitempty"`
 

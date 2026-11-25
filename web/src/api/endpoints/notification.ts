@@ -5,7 +5,7 @@ import { REFETCH_INTERVAL_DEFAULT } from '../constants';
 import { useAuthStore } from './user';
 import { logger } from '@/lib/logger';
 
-export type NotificationType = 'alert' | 'report' | 'channel_expire' | 'system' | 'site' | 'backup' | 'usage';
+export type NotificationType = 'alert' | 'report' | 'channel_expire' | 'system' | 'site' | 'backup' | 'usage' | 'key_health' | 'spend_limit';
 export type NotificationSeverity = 'info' | 'success' | 'warning' | 'error' | 'critical';
 export type NotificationDeliveryStatus = 'pending' | 'sent' | 'failed' | 'skipped';
 
