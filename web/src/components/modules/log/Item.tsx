@@ -606,7 +606,9 @@ export const LogCard = memo(function LogCard({ log, channelNameById }: { log: Re
                                         {t('testLog')}
                                     </Badge>
                                 )}
-                                <ArrowRight className="size-3.5 shrink-0 text-muted-foreground/50" />
+                                {vis.endpointType && displayEndpointType && (
+                                    <ArrowRight className="size-3.5 shrink-0 text-muted-foreground/50" />
+                                )}
                                 {vis.endpointType && displayEndpointType && (
                                     <Badge
                                         variant="secondary"
@@ -617,9 +619,11 @@ export const LogCard = memo(function LogCard({ log, channelNameById }: { log: Re
                                         <span className="block max-w-[10rem] truncate">{displayEndpointType}</span>
                                     </Badge>
                                 )}
+                                {(vis.channelName || vis.actualModel) && (
+                                    <ArrowRight className="size-3.5 shrink-0 text-muted-foreground/50" />
+                                )}
                                 {vis.channelName && (
                                     <>
-                                        <ArrowRight className="size-3.5 shrink-0 text-muted-foreground/50" />
                                         {hasMultipleAttempts ? (
                                             <RetryBadgeWithTooltip
                                                 channelName={displayChannelName}
@@ -673,7 +677,9 @@ export const LogCard = memo(function LogCard({ log, channelNameById }: { log: Re
                                     {t('testLog')}
                                 </Badge>
                             )}
-                            <ArrowRight className="size-3.5 text-muted-foreground/50" />
+                            {vis.endpointType && displayEndpointType && (
+                                <ArrowRight className="size-3.5 text-muted-foreground/50" />
+                            )}
                             {vis.endpointType && displayEndpointType && (
                                 <Badge
                                     variant="secondary"
@@ -684,9 +690,11 @@ export const LogCard = memo(function LogCard({ log, channelNameById }: { log: Re
                                     <span className="block max-w-[10rem] truncate">{displayEndpointType}</span>
                                 </Badge>
                             )}
+                            {(vis.channelName || vis.actualModel) && (
+                                <ArrowRight className="size-3.5 text-muted-foreground/50" />
+                            )}
                             {vis.channelName && (
                                 <>
-                                    <ArrowRight className="size-3.5 text-muted-foreground/50" />
                                     {hasMultipleAttempts ? (
                                         <RetryBadgeWithTooltip
                                             channelName={displayChannelName}
