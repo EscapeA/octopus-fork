@@ -352,6 +352,7 @@ func Migrate(conn *gorm.DB) error {
 		&model.Plugin{},
 		&model.PluginKV{},
 		&model.PluginSecret{},
+		&model.ModelCallLimit{},
 		&migrate.MigrationRecord{},
 	)
 	if restoreFK != nil {

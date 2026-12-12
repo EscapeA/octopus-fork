@@ -13,6 +13,7 @@ const (
 	NotificationTypeUsage         NotificationType = "usage"
 	NotificationTypeKeyHealth     NotificationType = "key_health"
 	NotificationTypeSpendLimit    NotificationType = "spend_limit"
+	NotificationTypeCallLimit     NotificationType = "call_limit"
 )
 
 // NotificationSeverity controls sorting, filtering, and external routing priority.

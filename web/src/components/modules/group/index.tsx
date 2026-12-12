@@ -18,6 +18,7 @@ import {
 import { matchesGroupEndpointFilter } from './utils';
 import type { GroupEndpointFilter } from './utils';
 import { CreateDialogContent } from './Create';
+import { CallLimitButton } from '../call-limit/CallLimitButton';
 import { GroupedRouteModelView } from './GroupedRouteModelView';
 import { buildGroupedRouteModelCategories } from './grouped-view';
 import { buttonVariants } from '@/components/ui/button';
@@ -106,6 +107,7 @@ export function Group() {
                         <div className="flex flex-col gap-3 sm:flex-row">
                             <AutoGroupButton variant="default" className="h-11 rounded-lg justify-start px-4 sm:flex-1" />
                             <MaintenanceButton className="h-11 rounded-lg justify-start px-4 sm:flex-1" />
+                            <CallLimitButton className="h-11 rounded-lg justify-start px-4 sm:flex-1" />
                             <MorphingDialog>
                                 <MorphingDialogTrigger className={buttonVariants({ variant: 'outline', className: 'h-11 min-w-0 sm:min-w-36 justify-start rounded-lg border-border bg-card px-4 hover:bg-muted sm:flex-1' })}>
                                     {t('create.submit')}

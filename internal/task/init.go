@@ -265,6 +265,8 @@ func Init() {
 
 	// 渠道消费额度：每分钟扫描配置了额度的渠道，累计消费达额即自动禁用并通知。
 	Register(TaskChannelSpendLimit, 1*time.Minute, false, EnforceChannelSpendLimits)
+	// 模型调用限额：每分钟对账一次（达额禁用分组项、窗口滚动后恢复）。
+	Register(TaskModelCallLimit, 1*time.Minute, true, EnforceModelCallLimits)
 
 	// 定时 Key 可用性巡检（issue #142）：按设置间隔验证渠道 Key 连通性，
 	// 失败通知并标灰渠道。间隔由 SettingKeyKeyHealthCheckInterval 控制（分钟）。

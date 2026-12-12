@@ -4017,6 +4017,12 @@
     "channel_spend_limit": {
       "title": "消费额度已达上限",
       "content": "渠道 \"{name}\" (ID: {id}) 累计消费 {spent} 元，已达到额度上限 {limit} 元，已被自动禁用。"
+    },
+    "call_limit": {
+      "reached": {
+        "title": "调用限额已达上限（{scope}）",
+        "content": "渠道 {channel} 的模型 {model}（分组 {group}）已达上限 {limit}，其他渠道继续正常路由。"
+      }
     }
   },
   "pool": {
@@ -4312,5 +4318,25 @@
       "disabledHint": "已关闭：节点连接已断开，绑定渠道已禁用。重新开启时恢复此前启用的渠道，原本禁用的渠道保持禁用。",
       "openSettings": "打开节点设置"
     }
+  },
+  "callLimit": {
+    "button": "调用限额",
+    "title": "模型调用限额",
+    "scopeChannel": "渠道 × 模型",
+    "scopeGroup": "分组每日配额",
+    "group": "分组",
+    "channel": "渠道",
+    "model": "模型",
+    "allModels": "全部模型",
+    "dailyLimit": "每日上限（次数）",
+    "resetHour": "时",
+    "resetMinute": "分",
+    "timezonePlaceholder": "时区（留空=统计时区）",
+    "note": "备注",
+    "save": "保存",
+    "empty": "暂无限额配置",
+    "reset": "清零",
+    "nextReset": "下次重置 {time}",
+    "hint": "渠道级限额只摘掉该模型、不禁用渠道；分组级达额会关闭该分组项的启用开关，重置后自动恢复。"
   }
 }

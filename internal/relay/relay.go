@@ -17,6 +17,7 @@ import (
 	dbmodel "github.com/lingyuins/octopus/internal/model"
 	"github.com/lingyuins/octopus/internal/nodetransport"
 	ch "github.com/lingyuins/octopus/internal/op/channel"
+	"github.com/lingyuins/octopus/internal/op/calllimit"
 	"github.com/lingyuins/octopus/internal/op/pool"
 	st "github.com/lingyuins/octopus/internal/op/stats"
 	"github.com/lingyuins/octopus/internal/relay/balancer"
@@ -524,6 +525,14 @@ func (ra *relayAttempt) attempt() attemptResult {
 			OutputCost:     ra.metrics.Stats.OutputCost,
 			RequestSuccess: 1,
 		})
+
+		// 调用次数限额：成功转发计一次（渠道×模型 + 分组×渠道×模型）。
+		// 只记成功，失败的重试不消耗额度；模型名用上游真实名（与选路判定同口径）。
+		groupID := 0
+		if ra.group != nil {
+			groupID = ra.group.ID
+		}
+		calllimit.RecordSuccess(groupID, ra.channel.ID, ra.internalRequest.Model)
 
 		// 熔断器：记录成功
 		balancer.RecordSuccess(ra.channel.ID, ra.usedKey.ID, ra.internalRequest.Model)
