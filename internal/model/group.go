@@ -1,6 +1,9 @@
 package model
 
-import "strings"
+import (
+	"strings"
+	"time"
+)
 
 const (
 	ThinkingModeAuto = "auto"
@@ -83,6 +86,11 @@ type GroupItem struct {
 	//   2) 更新请求未携带该字段时「不改动」的语义。
 	// 判定一律走 IsEnabled()，不要直接比较该指针。
 	Enabled *bool `json:"enabled,omitempty" gorm:"column:enabled"`
+	// AutoDisabledByLimitAt / AutoDisabledLimitID 记录「这一行是被调用限额任务禁用的」。
+	// 非空时 Enabled 必为 false；窗口重置后由限额任务对账恢复启用。用户手动启用/禁用
+	// 会清空这两个字段，从而不会被重置任务抢回去（与渠道消费额度同一范式）。
+	AutoDisabledByLimitAt *time.Time `json:"auto_disabled_by_limit_at,omitempty" gorm:"column:auto_disabled_by_limit_at"`
+	AutoDisabledLimitID   int        `json:"auto_disabled_limit_id,omitempty" gorm:"column:auto_disabled_limit_id;default:0"`
 }
 
 // IsEnabled 判定分组项当前是否参与选路。nil 视为启用（存量行 / 未显式设置）。

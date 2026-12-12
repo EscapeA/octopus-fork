@@ -12,6 +12,7 @@ import (
 	"github.com/dlclark/regexp2"
 	"github.com/lingyuins/octopus/internal/db"
 	"github.com/lingyuins/octopus/internal/model"
+	"github.com/lingyuins/octopus/internal/op/calllimit"
 	"github.com/lingyuins/octopus/internal/op/channel"
 	"github.com/lingyuins/octopus/internal/op/modelnormalize"
 	"github.com/lingyuins/octopus/internal/utils/cache"
@@ -400,6 +401,16 @@ func groupItemEnabledAndUsable(item model.GroupItem) bool {
 	return ok && ch.Enabled
 }
 
+// groupItemWithinCallLimits 报告该分组项是否还有当日调用额度：渠道级（渠道×模型）
+// 与分组级（分组×渠道×模型）任一层满额都视为不可用。满额只收窄这一行，
+// 不影响渠道其他模型，也不禁用整个渠道。
+func groupItemWithinCallLimits(item model.GroupItem) bool {
+	if calllimit.ExhaustedForChannelModel(item.ChannelID, item.ModelName) {
+		return false
+	}
+	return !calllimit.ExhaustedForGroupChannelModel(item.GroupID, item.ChannelID, item.ModelName)
+}
+
 func finalizeMatchedGroup(group model.Group) model.Group {
 	group = normalizeGroup(group)
 	if len(group.Items) == 0 {
@@ -410,6 +421,11 @@ func finalizeMatchedGroup(group model.Group) model.Group {
 	enabledItems := make([]model.GroupItem, 0, len(group.Items))
 	for _, item := range group.Items {
 		if !groupItemEnabledAndUsable(item) {
+			continue
+		}
+		// 调用次数限额：渠道×模型 或 分组×渠道×模型 满额时只摘掉这一行，
+		// 渠道的其他模型照常参与选路（不禁用整个渠道）。
+		if !groupItemWithinCallLimits(item) {
 			continue
 		}
 		enabledItems = append(enabledItems, item)
@@ -1305,4 +1321,17 @@ func PurgeUnavailableItems(ctx context.Context) (PurgeUnavailableResult, error) 
 	}
 
 	return result, nil
+}
+
+// 向 calllimit 注入分组缓存刷新：限额任务禁用/恢复分组项后需要立即反映到选路缓存，
+// 而 calllimit 不能反向 import group（会成环）。
+func init() {
+	calllimit.SetGroupCacheRefresher(func(ctx context.Context, groupID int) {
+		if groupID <= 0 {
+			return
+		}
+		if err := RefreshCacheByID(groupID, ctx); err != nil {
+			log.Warnf("group %d cache refresh failed after call limit change: %v", groupID, err)
+		}
+	})
 }

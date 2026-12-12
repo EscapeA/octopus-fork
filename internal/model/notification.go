@@ -12,6 +12,7 @@ const (
 	NotificationTypeBackup        NotificationType = "backup"
 	NotificationTypeUsage         NotificationType = "usage"
 	NotificationTypeKeyHealth     NotificationType = "key_health"
+	NotificationTypeCallLimit     NotificationType = "call_limit"
 )
 
 // NotificationSeverity controls sorting, filtering, and external routing priority.

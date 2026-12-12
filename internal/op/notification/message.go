@@ -33,6 +33,7 @@ const (
 	KeySelfUpdateFail   NotifKey = "update.fail"
 	KeyKeyHealthFail    NotifKey = "key_health.fail"
 	KeyKeyHealthRecover NotifKey = "key_health.recover"
+	KeyModelCallLimit   NotifKey = "call_limit.reached"
 )
 
 // fallbackTitle / fallbackContent 提供每个键的英文回退模板（Go fmt 占位符 %s/%d/%v）。
@@ -61,6 +62,7 @@ var (
 		KeySelfUpdateFail:   `Self update failed`,
 		KeyKeyHealthFail:    `Channel "%s" key verification failed`,
 		KeyKeyHealthRecover: `Channel "%s" key verification recovered`,
+		KeyModelCallLimit:   `Call limit reached (%s)`,
 	}
 	fallbackContent = map[NotifKey]string{
 		KeyAlertFiring:      `Alert rule "%s" triggered. %s`,
@@ -83,6 +85,7 @@ var (
 		KeySelfUpdateFail:   `%s`,
 		KeyKeyHealthFail:    `Channel "%s" (ID: %d) consecutive %d key verification failures: %s`,
 		KeyKeyHealthRecover: `Channel "%s" (ID: %d) key verification recovered.`,
+		KeyModelCallLimit:   `%s call limit reached: model %s on channel %d (group %d), limit %d. Routing continues on other channels.`,
 	}
 )
 

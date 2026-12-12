@@ -4007,6 +4007,12 @@
         "title": "Channel \"{name}\" key auto enabled",
         "content": "Channel \"{name}\" (ID: {id}) key {key} auto enabled: probe succeeded."
       }
+    },
+    "call_limit": {
+      "reached": {
+        "title": "Call limit reached ({scope})",
+        "content": "Model {model} on channel {channel} (group {group}) hit its limit of {limit}. Routing continues on other channels."
+      }
     }
   },
   "pool": {
@@ -4302,5 +4308,25 @@
       "disabledHint": "Disabled: node connections are closed and bound channels are disabled. Enabling this feature restores previously enabled channels; originally disabled channels stay disabled.",
       "openSettings": "Open node settings"
     }
+  },
+  "callLimit": {
+    "button": "Call limits",
+    "title": "Model call limits",
+    "scopeChannel": "Channel x model",
+    "scopeGroup": "Group daily quota",
+    "group": "Group",
+    "channel": "Channel",
+    "model": "Model",
+    "allModels": "All models",
+    "dailyLimit": "Daily limit (calls)",
+    "resetHour": "HH",
+    "resetMinute": "MM",
+    "timezonePlaceholder": "Timezone (empty = stats timezone)",
+    "note": "Note",
+    "save": "Save",
+    "empty": "No limits configured",
+    "reset": "Reset",
+    "nextReset": "Next reset {time}",
+    "hint": "Channel limit removes only that model from routing; group limit switches off that group item at the limit and restores it after reset."
   }
 }
