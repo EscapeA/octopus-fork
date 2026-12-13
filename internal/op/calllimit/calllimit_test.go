@@ -182,6 +182,22 @@ func TestWindowRolloverReleases(t *testing.T) {
 	}
 }
 
+// 回归：同一条分组限额只应计 1 次。分组限额同时登记在「分组×渠道×模型」与
+// 「分组×渠道」两个索引里，曾因此被自增两次（计数翻倍）。
+func TestRecordSuccessCountsOncePerLimit(t *testing.T) {
+	SetCounterForTest(&Counter{entries: make(map[string]*counterEntry)})
+	t.Cleanup(func() { SetCounterForTest(defaultCounter) })
+	limit := model.ModelCallLimit{ID: 11, Scope: model.ModelCallLimitScopeGroup, GroupID: 5, ChannelID: 7, ModelName: "m", DailyLimit: 10, Timezone: "Asia/Shanghai"}
+	ReplaceForTest([]model.ModelCallLimit{limit})
+
+	RecordSuccess(5, 7, "m")
+
+	w := WindowAt(limit, time.Now())
+	if got := WindowCount(WindowKey(limit, w.Start)); got != 1 {
+		t.Fatalf("one successful call must count once, got %d", got)
+	}
+}
+
 // 参数校验。
 func TestNormalizeValidation(t *testing.T) {
 	bad := []model.ModelCallLimitUpsertRequest{

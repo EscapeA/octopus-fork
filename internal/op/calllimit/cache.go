@@ -180,11 +180,18 @@ func RecordSuccess(groupID, channelID int, modelName string) {
 	limits.mu.RUnlock()
 
 	now := time.Now()
+	// 同一条限额可能同时命中「精确模型」与「通配模型」两个索引（分组级还有
+	// 「分组×渠道×模型」与「分组×渠道」两处），按 ID 去重，保证一次成功调用只计 1。
+	seen := make(map[int]struct{}, len(channelLimits)+len(groupLimits))
 	record := func(list []model.ModelCallLimit) {
 		for _, l := range list {
 			if !matches(l, modelName) {
 				continue
 			}
+			if _, dup := seen[l.ID]; dup {
+				continue
+			}
+			seen[l.ID] = struct{}{}
 			w := WindowAt(l, now)
 			IncrWindow(context.Background(), WindowKey(l, w.Start), l.DailyLimit, w.End)
 		}
