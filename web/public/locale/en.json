@@ -3337,6 +3337,8 @@
       },
       "noBaseUrls": "No Base URLs",
       "noKeys": "No Keys",
+      "keysCollapse": "Show fewer keys",
+      "keysExpandMore": "Show {count} more keys",
       "priority": "Priority",
       "ccSwitch": {
         "description": "Generate a CC Switch v1 provider import link with a target app, route group, and Octopus API key.",

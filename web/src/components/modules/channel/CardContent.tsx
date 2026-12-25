@@ -356,6 +356,14 @@ export function CardContent({ channel, stats }: { channel: Channel; stats: Stats
     const sectionClassName = 'relative overflow-hidden rounded-lg border border-border/30 bg-card p-4';
     const itemClassName = 'rounded-lg border border-border/25 bg-card p-3';
 
+    // 密钥区折叠：超过 5 个 Key 默认只显示前 5 条，避免弹窗纵向瀑布
+    const COLAPSED_KEY_COUNT = 5;
+    const [keysExpanded, setKeysExpanded] = useState(false);
+    const allKeys = channel.keys ?? [];
+    const keysCollapsible = allKeys.length > COLAPSED_KEY_COUNT;
+    const visibleKeys = keysExpanded || !keysCollapsible ? allKeys : allKeys.slice(0, COLAPSED_KEY_COUNT);
+    const hiddenKeyCount = allKeys.length - visibleKeys.length;
+
     return (
         <>
             <MorphingDialogTitle>
@@ -552,7 +560,7 @@ export function CardContent({ channel, stats }: { channel: Channel; stats: Stats
                                         {t('sections.keys')}
                                     </h4>
                                     <div className="space-y-2">
-                                        {channel.keys?.map((key) => (
+                                        {visibleKeys.map((key) => (
                                             <div key={key.id} className="flex flex-wrap items-center gap-2 rounded-lg border border-border/25 bg-card p-3 shadow-sm sm:gap-3">
                                                 <div className={cn("size-2 shrink-0 rounded-full", key.enabled ? "bg-emerald-500" : "bg-destructive")} />
 
@@ -605,6 +613,18 @@ export function CardContent({ channel, stats }: { channel: Channel; stats: Stats
                                                 </div>
                                             </div>
                                         ))}
+                                        {keysCollapsible && (
+                                            <button
+                                                type="button"
+                                                onClick={() => setKeysExpanded((prev) => !prev)}
+                                                aria-expanded={keysExpanded}
+                                                className="w-full rounded-lg border border-dashed border-border/60 px-2 py-1.5 text-xs text-muted-foreground transition-colors hover:border-primary/40 hover:text-primary"
+                                            >
+                                                {keysExpanded
+                                                    ? t('keysCollapse')
+                                                    : t('keysExpandMore', { count: hiddenKeyCount })}
+                                            </button>
+                                        )}
                                         {(!channel.keys || channel.keys.length === 0) && (
                                             <div className="rounded-lg border border-dashed border-border/30 bg-card p-4 text-center text-sm text-muted-foreground">{t('noKeys')}</div>
                                         )}
