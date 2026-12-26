@@ -1220,7 +1220,7 @@ function ProviderCard({
                 <div className="mt-2 rounded-lg bg-muted/50 p-2.5 flex items-center justify-between">
                     <p className="text-xs text-muted-foreground">{t('plan.deltaSpent') || '上次检测后消耗'}</p>
                     <p className="text-sm font-semibold tabular-nums text-destructive">
-                        +{formatBalance(provider.quota_used_delta)}
+                        -{formatBalance(provider.quota_used_delta)}
                     </p>
                 </div>
             )}
